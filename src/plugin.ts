@@ -1,5 +1,6 @@
 import streamDeck from '@elgato/streamdeck'
 import type { JsonObject } from '@elgato/utils'
+import { backupFiles, settingsKeeper } from './runtime/settings-backup.js'
 import { setupShortcuts } from './shortcut.js'
 import { buttonItems, createClicker, CustomClickAction, pageItems, presetItemsFor, restoreScroll, saveScroller, SERVICE_ACTIONS, ServiceRemoteAction, shotItem } from './actions.js'
 
@@ -12,7 +13,7 @@ let port = DEFAULT_PORT
 const clicker = createClicker(() => port)
 const custom = new CustomClickAction(clicker)
 
-function applyGlobal(settings: JsonObject): void {
+function applyGlobal(settings: { port?: unknown }): void {
 	const n = Number(String(settings.port ?? '').trim())
 	port = Number.isInteger(n) && n > 0 && n < 65536 ? n : DEFAULT_PORT
 }
@@ -45,8 +46,16 @@ streamDeck.ui.onSendToPlugin(async (ev) => {
 	streamDeck.ui.sendToPropertyInspector({ event: payload.event, items } as JsonObject).catch(() => {})
 })
 
-streamDeck.settings.onDidReceiveGlobalSettings((ev) => applyGlobal(ev.settings))
+/** The plugin's own copy of these settings, for when the app loses them (see ./runtime/settings-backup.ts). */
+const keeper = settingsKeeper({
+	files: backupFiles('com.haeunga0822.obs-browser-click'),
+	get: () => streamDeck.settings.getGlobalSettings(),
+	set: (s) => streamDeck.settings.setGlobalSettings(s as JsonObject),
+	apply: applyGlobal,
+})
+streamDeck.settings.onDidReceiveGlobalSettings((ev) => applyGlobal(keeper.fromScreen(ev.settings)))
 for (const { service } of SERVICE_ACTIONS) streamDeck.actions.registerAction(new ServiceRemoteAction(clicker, service))
 streamDeck.actions.registerAction(custom)
 await streamDeck.connect()
-applyGlobal(await streamDeck.settings.getGlobalSettings())
+streamDeck.ui.onDidAppear(() => void keeper.refresh())
+await keeper.start()
