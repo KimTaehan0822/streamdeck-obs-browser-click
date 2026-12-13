@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>OBS Browser Click 스트림덱 플러그인 사용설명서</h1>
-<p><time datetime="2026-11-14">2026-11-14 (v0.2.1)</time></p>
+<p><time datetime="2026-12-14">2026-12-14 (v0.2.2)</time></p>
 <p>OBS의 사용자 지정 독과 브라우저 소스 안에 있는 버튼(위플랩·씨미·치지직·투네이션 리모컨 등)을 스트림덱 키로 누르는 플러그인입니다. 상호작용 창을 열지 않아도 되고, 독이 다른 탭 뒤에 숨어 있어도 눌립니다.</p>
 <p>만든 사람: <strong>김탄2</strong></p>
 
@@ -107,6 +107,7 @@
 <tr><td>스크롤 바뀜</td><td>위치 찍기 키의 페이지가 찍을 때와 다르게 스크롤됨</td><td>키를 한 번 누르면 스크롤만 되돌림(설정에서 끄면 ⚠만). 다시 누르면 클릭</td></tr>
 <tr><td>위치 찍기가 엉뚱한 곳을 누름</td><td>독·소스 크기가 바뀜</td><td>[화면 불러오기]로 다시 찍기</td></tr>
 <tr><td>페이지 목록이 비어 있음</td><td>OBS가 옵션 없이 켜졌거나 방금 켜짐</td><td>[목록 새로고침], 안 되면 디버그 꺼짐 항목 확인</td></tr>
+<tr><td>다시 켤 때마다 설정이 초기화됨</td><td>일부 Windows 업데이트 뒤로 Stream Deck 앱이 저장된 설정을 못 읽음</td><td>v0.2.2부터 플러그인이 디버깅 포트 설정을 <code>%APPDATA%\com.haeunga0822.obs-browser-click\settings-backup.json</code>의 백업으로 되살림</td></tr>
 </tbody></table>
 </section>
 

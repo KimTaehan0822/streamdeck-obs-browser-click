@@ -86,6 +86,8 @@ Actions marked ● follow the on/off state (a sky-blue ring when on). You can se
 | 디버깅 포트 (debug port) | `9222` (when empty) | Must match the OBS option. Shared by all actions |
 | [OBS 바로가기 설정] | | Makes a shortcut that starts OBS with this port. Click again after changing the port |
 
+- **Settings backup**: after some Windows updates the Stream Deck app cannot read back saved plugin settings. From v0.2.2 the plugin also keeps the debug port in `%APPDATA%\com.haeunga0822.obs-browser-click\settings-backup.json` and in the folder of the same name under `%LOCALAPPDATA%`, and restores it when the app cannot.
+
 ## What keys show
 
 | Shown | Meaning | What to do |

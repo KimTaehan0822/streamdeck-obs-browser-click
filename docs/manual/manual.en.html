@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>OBS Browser Click Stream Deck Plugin Manual</h1>
-<p><time datetime="2026-11-14">2026-11-14 (v0.2.1)</time></p>
+<p><time datetime="2026-12-14">2026-12-14 (v0.2.2)</time></p>
 <p>This plugin presses buttons inside OBS custom browser docks and browser sources (Weflab, ci.me, Chzzk and Toonation remotes, and more) from a Stream Deck key. You don't need to open the Interact window, and it works even when the dock is hidden behind another tab.</p>
 <p>Made by <strong>김탄2 (Kimtan2)</strong></p>
 <p>The plugin's settings screen is in Korean. This manual gives each Korean label as it appears on screen, followed by its meaning.</p>
@@ -107,6 +107,7 @@
 <tr><td>스크롤 바뀜 (scrolled)</td><td>The page of a picked-point key is scrolled differently from when you picked it</td><td>One press only scrolls back (turned off in the settings: ⚠ only). The next press clicks</td></tr>
 <tr><td>A picked point presses the wrong place</td><td>The dock or source was resized</td><td>Pick it again with [화면 불러오기]</td></tr>
 <tr><td>The page list is empty</td><td>OBS started without the option, or just started</td><td>[목록 새로고침]; if that doesn't help, see "debug off"</td></tr>
+<tr><td>Settings reset on every restart</td><td>After some Windows updates the Stream Deck app cannot read saved settings</td><td>From v0.2.2 the plugin restores the debug port from its backup in <code>%APPDATA%\com.haeunga0822.obs-browser-click\settings-backup.json</code></td></tr>
 </tbody></table>
 </section>
 
