@@ -11,7 +11,7 @@
 	"Description": "OBS 사용자 지정 독과 브라우저 소스 안의 버튼(위플랩·씨미·치지직·투네이션 리모컨 등)을 키로 누릅니다.",
 	"CodePath": "bin/plugin.js",
 	"Nodejs": {
-		"Version": "20"
+		"Version": "24"
 	},
 	"OS": [
 		{
